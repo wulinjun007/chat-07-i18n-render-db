@@ -1,7 +1,8 @@
 // t5：页面与验收台检查。node t5_page.mjs <baseUrl> <out.json> [shotDir]
 import { chromium } from "playwright-core"; import fs from "node:fs";
 const base = process.argv[2] || "http://127.0.0.1:47107/"; const outF = process.argv[3] || "t5_result.json"; const shots = process.argv[4];
-const browser = await chromium.launch({ executablePath: process.env.HOME + "/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome" });
+const linuxExe = process.env.HOME + "/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome";
+const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM } : fs.existsSync(linuxExe) ? { executablePath: linuxExe } : {});
 const checks = []; const ok = (name, cond, detail) => checks.push({ name, ok: !!cond, detail: detail || "" });
 const host = new URL(base).host;
 async function open(w, h) {
@@ -19,7 +20,8 @@ await p.selectOption("#t-scn", "btn_mid"); await p.selectOption("#t-pf", "noto")
 await p.$eval("#t-size", e => { e.value = 14; e.dispatchEvent(new Event("input")); }); await p.$eval("#t-width", e => { e.value = 120; e.dispatchEvent(new Event("input")); });
 const last = await p.evaluate(() => window.__last());
 const clipped = last.filter(r => r.verdict === "clip").map(r => r.lang).sort();
-ok("120px「保存更改」：德语/泰语/印尼语被判截断", ["de", "id", "th"].every(l => clipped.includes(l)), "截断：" + clipped.join(","));
+const missed = last.filter(r => r.natural > 120.5 && r.verdict !== "clip").map(r => r.lang);
+ok("120px「保存更改」：超宽语言判为截断（de/th 必截断；Noto 箱内还有 id）", ["de", "th"].every(l => clipped.includes(l)) && missed.length === 0, "截断：" + clipped.join(",") + "；最宽 " + Math.max(...last.map(r => r.natural)) + "px（本机字体）");
 const exact = await p.$$eval("#t-out .base", els => els.filter(e => !/最近档/.test(e.textContent) && /px/.test(e.textContent)).length);
 ok("Noto 14px/120px 时 10 行都有精确箱内基线", exact === 10, exact + "/10");
 const ptCount = last.filter(r => r.pretextLines != null).length; ok("Pretext 在页面里可用（10 行都有预测）", ptCount === 10, ptCount + "/10");
@@ -43,7 +45,12 @@ ok("导出 CSV 含 10 行数据和审核列", csvRows === 10 && /通过,QA/.test
 await p.selectOption("#t-pseudo", "50"); const ps = await p.evaluate(() => window.__last());
 ok("伪本地化 +50% 后文本变长且不比对基线", ps.every(r => r.text.startsWith("[") && r.baseline === ""));
 await p.selectOption("#t-pseudo", "0"); await p.click("#t-clear");
-if (shots) { fs.mkdirSync(shots, { recursive: true }); await p.screenshot({ path: shots + "/01-top.png" }); await p.locator("#tool").screenshot({ path: shots + "/02-tool.png" }); await p.locator("#s05 table.heat").screenshot({ path: shots + "/03-heat.png" }); }
+if (shots) {
+  fs.mkdirSync(shots, { recursive: true });
+  await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(900); await p.screenshot({ path: shots + "/01-top.png" });
+  await p.evaluate(() => window.scrollTo({ top: document.querySelector("#tool").getBoundingClientRect().top + window.scrollY - 64, behavior: "instant" })); await p.waitForTimeout(1000); await p.locator("#tool").screenshot({ path: shots + "/02-tool.png" });
+  await p.evaluate(() => window.scrollTo({ top: document.querySelector("#s05 table.heat").getBoundingClientRect().top + window.scrollY - 64, behavior: "instant" })); await p.waitForTimeout(1000); await p.locator("#s05 table.heat").screenshot({ path: shots + "/03-heat.png" });
+}
 const imgs = await p.$$eval("img", els => els.map(e => [e.getAttribute("src"), e.naturalWidth]));
 await p.evaluate(async () => { for (const i of document.querySelectorAll("img")) { i.loading = "eager"; } window.scrollTo(0, document.body.scrollHeight); });
 await p.waitForTimeout(1500);

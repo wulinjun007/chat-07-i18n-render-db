@@ -1,17 +1,21 @@
-<p>下面的表在<strong>你自己的浏览器</strong>里实时排版并测量。换字体、字号、宽度后，每一行都会重新量。最后一栏把三件事分开记：谁翻的（目前全是 AI 译）、母语审核（点按钮在 未审 → 通过 → 退回 之间切换）、渲染结果（本机实测）。箱内基线在选「系统默认」或自填字体时显示 Noto 系的参考值，记录只存在你的浏览器里，可导出。</p>
 <div class="tool" id="tool">
-<div class="ctrl">
-<label>场景<select id="t-scn"></select></label>
-<label id="t-n-wrap">数量 N（看复数类别）<input id="t-n" type="number" min="0" max="1000000" value="3"></label>
-<label>字体<select id="t-pf"></select><input id="t-custom" type="text" placeholder="例：PingFang SC" hidden></label>
-<label>字号 <span id="t-size-v"></span><input id="t-size" type="range" min="10" max="28" step="1"></label>
-<label>可用文字宽度（不含内边距）<span id="t-width-v"></span><input id="t-width" type="range" min="60" max="420" step="2"></label>
-<label>行高<select id="t-lh"><option>1.2</option><option>1.4</option><option selected>1.5</option><option>1.7</option></select></label>
-<label>伪本地化加长<select id="t-pseudo"><option value="0">不加长</option><option value="30">+30%</option><option value="50">+50%</option><option value="100">+100%</option></select></label>
-<label>审核人（可留空）<input id="t-who" type="text" maxlength="12" placeholder="例：TH-01"></label>
+  <div class="tool-bar">
+    <span class="tool-name"><span class="tool-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="1.5" y="2" width="5.5" height="1.8" rx=".9" fill="#fff"/><rect x="1.5" y="6.1" width="11" height="1.8" rx=".9" fill="#fff" fill-opacity=".85"/><rect x="1.5" y="10.2" width="8" height="1.8" rx=".9" fill="#fff" fill-opacity=".7"/></svg></span>渲染验收台</span>
+    <span class="tool-live"><i aria-hidden="true"></i>实时测量 · 只保存在你的浏览器</span>
+  </div>
+  <div class="ctrl">
+    <label>场景<select id="t-scn"></select></label>
+    <label id="t-n-wrap" hidden>数量 N（看复数类别）<input id="t-n" type="number" min="0" max="1000000" value="3"></label>
+    <label>字体<select id="t-pf"></select><input id="t-custom" type="text" placeholder="例：PingFang SC" hidden></label>
+    <label>字号 <span id="t-size-v"></span><input id="t-size" type="range" min="10" max="28" step="1" value="14"></label>
+    <label>可用文字宽度（不含内边距）<span id="t-width-v"></span><input id="t-width" type="range" min="60" max="420" step="2" value="120"></label>
+    <label>行高<select id="t-lh"><option>1.2</option><option>1.4</option><option selected>1.5</option><option>1.7</option></select></label>
+    <label>伪本地化加长<select id="t-pseudo"><option value="0">不加长</option><option value="30">+30%</option><option value="50">+50%</option><option value="100">+100%</option></select></label>
+    <label>审核人（可留空）<input id="t-who" type="text" maxlength="12" placeholder="例：TH-01"></label>
+  </div>
+  <div class="sum" id="t-sum" aria-live="polite"></div>
+  <p class="tbl-hint">← 左右滑动表格，查看全部 8 列 →</p>
+  <div class="tbl"><table class="res"><thead><tr><th scope="col">语言</th><th scope="col">实际排版（虚线＝容器）</th><th scope="col">自然宽度 px</th><th scope="col">行数</th><th scope="col">结论</th><th scope="col">Pretext 行数</th><th scope="col">箱内基线</th><th scope="col">AI 译 · 审核 · 本机测</th></tr></thead><tbody id="t-out"></tbody></table></div>
+  <div class="btns"><button type="button" id="t-csv">导出本次结果 CSV</button><button type="button" class="ghost" id="t-rv">导出审核记录 JSON</button><button type="button" class="ghost" id="t-clear">清空审核标记</button></div>
 </div>
-<div class="sum" id="t-sum" aria-live="polite"></div>
-<div class="tbl"><table class="res"><thead><tr><th>语言</th><th>实际排版（虚线 = 容器）</th><th>自然宽度 px</th><th>行数</th><th>结论</th><th>Pretext 行数</th><th>箱内基线</th><th>译文 · 母语审核 · 渲染</th></tr></thead><tbody id="t-out"></tbody></table></div>
-<div class="btns"><button type="button" id="t-csv">导出本次结果 CSV</button><button type="button" class="ghost" id="t-rv">导出审核记录 JSON</button><button type="button" class="ghost" id="t-clear">清空审核标记</button></div>
-</div>
-<p class="legend">结论规则：自然宽度 ≤ 容器 → 一行放下；按钮类超宽 → 会被截断；多行文本有单词宽过容器 → 撑破容器；行数超过该场景上限（标题 2、正文 2–4 行）→ 会被截断；其余 → 换行可接受。上限是建议值。</p>
+<p class="legend">结论规则：自然宽度 ≤ 容器 → 一行放下；按钮类超宽 → 会被截断；多行文本有单词宽过容器 → 撑破容器；行数超过该场景上限（标题 2、正文 2–4 行）→ 会被截断；其余 → 换行可接受。上限是建议值。箱内基线在选「系统默认」或自填字体时显示 Noto 系的参考值。</p>

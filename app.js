@@ -38,7 +38,7 @@
       var rv = review[scn.id + "|" + l] || { state: "未审" };
       last.push({ scenario: id, lang: l, text: text, font: f, size: size, width: w, lineHeight: lh, pseudo: pct, natural: m.natural, lines: m.lines, overflow: m.overflow, verdict: m.verdict, pretextLines: pt, plural: rt.cat || "", review: rv.state, reviewer: rv.by || "", baseline: b ? (b.natural + "px/" + b.lines + "行@" + b.size + "px," + b.width + "px") : "" });
       var cap = scn.maxLines === 1 ? "white-space:nowrap;" : "";
-      return '<tr class="v-' + m.verdict + '">' +
+      return '<tr class="v-' + m.verdict + '" data-lang="' + l + '">' +
         '<th scope="row"><span class="lg">' + esc(l) + '</span><small>' + esc(C.LANG_NAME[l]) + (rt.cat ? ' · 复数类别 ' + rt.cat : '') + '</small></th>' +
         '<td class="pv"><div class="frame" style="width:' + w + 'px"><div class="txt" dir="' + d + '" lang="' + l + '" style="' + cap + 'font-family:' + esc(f) + ';font-size:' + size + 'px;line-height:' + lh + ';max-height:' + (scn.maxLines * size * lh + 1) + 'px">' + esc(text) + '</div></div></td>' +
         '<td class="num">' + m.natural + '</td><td class="num">' + m.lines + '</td>' +
@@ -48,7 +48,12 @@
         '<td class="st"><span class="s s-mt" title="译文来源：本站执行者撰写，属机器/AI 翻译一类">AI 译</span><button type="button" class="s s-rv r-' + (rv.state === "通过" ? "ok" : rv.state === "退回" ? "back" : "none") + '" data-k="' + scn.id + "|" + l + '" aria-label="母语审核状态，点击切换">' + rv.state + (rv.by ? ' · ' + esc(rv.by) : '') + '</button><span class="s s-rd" title="渲染结果：本机浏览器实测">本机测</span></td></tr>';
     }).join("");
     el.out.innerHTML = html;
-    el.sum.textContent = "一行放下 " + cnt.fit + " · 换行可接受 " + cnt.wrap + " · 会被截断 " + cnt.clip + " · 撑破容器 " + cnt.overflow + "　｜　最宽：" + widest.l + " " + widest.natural + "px";
+    el.sum.innerHTML =
+      '<span class="sum-item s-fit"><i></i><b>' + cnt.fit + '</b>一行放下</span>' +
+      '<span class="sum-item s-wrap"><i></i><b>' + cnt.wrap + '</b>换行可接受</span>' +
+      '<span class="sum-item s-clip"><i></i><b>' + cnt.clip + '</b>会被截断</span>' +
+      '<span class="sum-item s-over"><i></i><b>' + cnt.overflow + '</b>撑破容器</span>' +
+      '<span class="sum-wide">最宽 <b>' + widest.l + ' · ' + widest.natural + 'px</b></span>';
   }
   el.out.addEventListener("click", function (e) {
     var b = e.target.closest("button[data-k]"); if (!b) return;

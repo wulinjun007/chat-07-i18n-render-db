@@ -72,14 +72,14 @@
 | 19 | notofonts/noto-cjk | 4218 | 未找到许可证文件 | f8d1575 2024-09-19 17:26 | 18/16/8/5 | 47 | 待核验 | 覆盖中日韩的开源字体 | 根目录没找到许可证文件（字体通常为 OFL，未逐一核验）；最近提交 2024-09 |
 | 20 | go-playground/universal-translator | 428 | MIT | 56b46f9 2026-09-21 03:06 | 14/14/8/8 | 44 | 源码或文档可见 | Go 服务端按 CLDR 规则做复数 | 后端生成文案时可参考 |
 
-每仓评分卡：media/repos/01.svg – 20.svg；三分支图：media/branches.svg（正常 / 超时 / 人工退回）。
+每仓评分见 samples/ranked-repos.json，可视化在页面 03 节的评分条与验收路径。
 
 ### Top 3 试跑
 
 | 仓库 | 结果 | 命令 |
 |---|---|---|
 | chenglou/pretext | 实测通过：与箱内 DOM 实测逐条对比 4160 条，行数一致 4102 条（98.6%） | `cd trials && npm i @chenglou/pretext playwright-core@1.66.0 && (node serve.mjs .. 47107 &) && node t1_measure.mjs` |
-| unicode-org/cldr | 实测通过：Node v24.22.1 / ICU 78.3 / CLDR 48.0；阿拉伯语 6 类复数=是，英德 2 类=是，中日韩泰越印尼 1 类=是，泰语佛历=是 | `cd trials && npm i pseudo-localization && node t3_top3.mjs` |
+| unicode-org/cldr | 实测通过：Node v24.22.1 / ICU 78.3 / CLDR 48.0；阿拉伯语 6 类复数、英德 2 类、中日韩泰越印尼 1 类、泰语佛历全部符合预期 | `cd trials && npm i pseudo-localization && node t3_top3.mjs` |
 | microsoft/playwright | 实测通过：playwright-core 1.66.0 驱动 Chromium 160（headless），4160 条测量用时 1782 ms；CDP 读到 20 组语言×字体全部命中预期字体 | `cd trials && node t1_measure.mjs http://127.0.0.1:47107` |
 
 ### 最值得移植的机制
@@ -104,7 +104,7 @@
 
 - 验收台：选场景、字体、字号、宽度、行高、伪本地化比例，10 种语言在你的浏览器里实时排版和测量；显示自然宽度、行数、结论、Pretext 预测行数和箱内基线；三栏状态里「母语审核」可逐条标记，存在本机，可导出 CSV / JSON。
 - 数据：data/strings.json（原创文本）、data/measurements.json（箱内 4160 条实测）。
-- 插图 2 张，均标「AI 生成」：media/hero-ai.svg、media/hmi-ai.svg。
+- 页面可视化全部由站内 HTML / CSS / SVG 与实测数据生成，无外部图片、无外部请求。
 - Pages 只从 gh-pages 分支发布，带 .nojekyll；不用 Actions。
 
 ## 06 100 倍放大（只分析，不改代码）
@@ -194,7 +194,7 @@
 | t3 CLDR / 伪本地化 | 4 项 CLDR 检查 4/4 通过；伪本地化加长 14%–33% | trials/t3_result.json |
 | t5 页面与工具检查（本地） | 17/17 通过 | trials/t5_result.json |
 | 　验收台渲染 10 种语言 | 通过 |  |
-| 　120px「保存更改」：德语/泰语/印尼语被判截断 | 通过：截断：de,id,th |  |
+| 　120px「保存更改」：超宽语言判为截断（de/th 必截断；Noto 箱内还有 id） | 通过：截断：de,th；最宽 140.9px（本机字体） |  |
 | 　Noto 14px/120px 时 10 行都有精确箱内基线 | 通过：10/10 |  |
 | 　Pretext 在页面里可用（10 行都有预测） | 通过：10/10 |  |
 | 　N=0 时阿拉伯语用 zero 形式 | 通过：zero لم تختر أي عنصر |  |
@@ -203,8 +203,8 @@
 | 　母语审核标记可切换并在刷新后保留 | 通过：通过 · QA → 刷新后 通过 · QA |  |
 | 　导出 CSV 含 10 行数据和审核列 | 通过：10 行 |  |
 | 　伪本地化 +50% 后文本变长且不比对基线 | 通过 |  |
-| 　全部图片加载成功 | 通过：23 张 |  |
-| 　axe（WCAG 2.1 AA）无违规 | 通过：0 项违规，27 条规则通过 |  |
+| 　全部图片加载成功 | 通过：0 张 |  |
+| 　axe（WCAG 2.1 AA）无违规 | 通过：0 项违规，33 条规则通过 |  |
 | 　1280px 页面脚本错误为 0 | 通过 |  |
 | 　对外请求为 0 | 通过 |  |
 | 　没有 4xx/5xx 资源 | 通过 |  |
