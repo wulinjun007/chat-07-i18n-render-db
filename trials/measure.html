@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>measure</title><body>
+<script src="../data/strings.js"></script><script src="../lib/core.js"></script>
+<script type="module">
+import { prepare, layout, measureNaturalWidth } from "../vendor/pretext/layout.js";
+window.runAll = async function (cfg) {
+  const S = window.STRINGS, C = window.I18NCore, out = [];
+  await document.fonts.ready;
+  const items = [];
+  for (const s of S.scenarios) {
+    if (s.fmt === "plural") for (const n of cfg.ns) items.push([s, s.id + "#" + n, n]); else items.push([s, s.id, 3]);
+  }
+  for (const [s, id, n] of items) for (const l of S.meta.langs) {
+    const text = C.resolveText(S, s, l, n).text;
+    for (const pf of cfg.profiles) { const font = C.PROFILES[pf].stack(l);
+      for (const size of cfg.sizes) {
+        let prep = null; try { prep = prepare(text, size + "px " + font); } catch (e) {}
+        const ptNat = prep ? Math.round(measureNaturalWidth(prep) * 10) / 10 : null;
+        for (const w of cfg.widths) {
+          const m = C.measure(document, { text, font, size, width: w, lh: cfg.lh, dir: C.dir(l), lang: l, maxLines: s.maxLines });
+          const pt = prep ? layout(prep, w, size * cfg.lh).lineCount : null;
+          out.push([id, l, pf, size, w, m.natural, m.lines, m.overflow ? 1 : 0, m.verdict, pt, ptNat]);
+        } } } }
+  return out;
+};
+window.ready = true;
+</script>

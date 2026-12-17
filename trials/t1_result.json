@@ -1,0 +1,135 @@
+{
+ "rows": 4160,
+ "pretextLineAgree": 4102,
+ "pretextComparable": 4160,
+ "verdicts": {
+  "fit": 1914,
+  "clip": 1362,
+  "wrap": 840,
+  "overflow": 44
+ },
+ "fonts": {
+  "noto|zh-CN": [
+   [
+    "Noto Sans CJK SC",
+    101
+   ]
+  ],
+  "noto|zh-TW": [
+   [
+    "Noto Sans CJK TC",
+    106
+   ]
+  ],
+  "noto|en": [
+   [
+    "Noto Sans",
+    263
+   ]
+  ],
+  "noto|th": [
+   [
+    "Sarabun",
+    283
+   ]
+  ],
+  "noto|vi": [
+   [
+    "Noto Sans",
+    285
+   ]
+  ],
+  "noto|id": [
+   [
+    "Noto Sans",
+    310
+   ]
+  ],
+  "noto|ar": [
+   [
+    "Noto Sans Arabic",
+    337
+   ]
+  ],
+  "noto|ja": [
+   [
+    "Noto Sans CJK JP",
+    154
+   ]
+  ],
+  "noto|ko": [
+   [
+    "Noto Sans CJK KR",
+    160
+   ]
+  ],
+  "noto|de": [
+   [
+    "Noto Sans",
+    340
+   ]
+  ],
+  "alt|zh-CN": [
+   [
+    "Noto Serif CJK SC",
+    101
+   ]
+  ],
+  "alt|zh-TW": [
+   [
+    "Noto Serif CJK TC",
+    106
+   ]
+  ],
+  "alt|en": [
+   [
+    "Roboto",
+    263
+   ]
+  ],
+  "alt|th": [
+   [
+    "Kanit",
+    283
+   ]
+  ],
+  "alt|vi": [
+   [
+    "Roboto",
+    284
+   ]
+  ],
+  "alt|id": [
+   [
+    "Roboto",
+    310
+   ]
+  ],
+  "alt|ar": [
+   [
+    "Cairo",
+    250
+   ]
+  ],
+  "alt|ja": [
+   [
+    "Noto Serif CJK JP",
+    154
+   ]
+  ],
+  "alt|ko": [
+   [
+    "NanumGothic",
+    160
+   ]
+  ],
+  "alt|de": [
+   [
+    "Roboto",
+    341
+   ]
+  ]
+ },
+ "ms": 1782,
+ "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chromium(headless)/160.0.0.0 Safari/537.36"
+}

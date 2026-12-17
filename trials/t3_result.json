@@ -1,0 +1,223 @@
+{
+ "at": "2026-12-17T06:53:50.485Z",
+ "node": "v24.22.1",
+ "icu": "78.3",
+ "cldr": "48.0",
+ "cldr_plural": {
+  "zh-CN": {
+   "cats": [
+    "other"
+   ],
+   "sample": {
+    "0": "other",
+    "1": "other",
+    "2": "other",
+    "3": "other",
+    "11": "other",
+    "100": "other"
+   }
+  },
+  "zh-TW": {
+   "cats": [
+    "other"
+   ],
+   "sample": {
+    "0": "other",
+    "1": "other",
+    "2": "other",
+    "3": "other",
+    "11": "other",
+    "100": "other"
+   }
+  },
+  "en": {
+   "cats": [
+    "one",
+    "other"
+   ],
+   "sample": {
+    "0": "other",
+    "1": "one",
+    "2": "other",
+    "3": "other",
+    "11": "other",
+    "100": "other"
+   }
+  },
+  "th": {
+   "cats": [
+    "other"
+   ],
+   "sample": {
+    "0": "other",
+    "1": "other",
+    "2": "other",
+    "3": "other",
+    "11": "other",
+    "100": "other"
+   }
+  },
+  "vi": {
+   "cats": [
+    "other"
+   ],
+   "sample": {
+    "0": "other",
+    "1": "other",
+    "2": "other",
+    "3": "other",
+    "11": "other",
+    "100": "other"
+   }
+  },
+  "id": {
+   "cats": [
+    "other"
+   ],
+   "sample": {
+    "0": "other",
+    "1": "other",
+    "2": "other",
+    "3": "other",
+    "11": "other",
+    "100": "other"
+   }
+  },
+  "ar": {
+   "cats": [
+    "zero",
+    "one",
+    "two",
+    "few",
+    "many",
+    "other"
+   ],
+   "sample": {
+    "0": "zero",
+    "1": "one",
+    "2": "two",
+    "3": "few",
+    "11": "many",
+    "100": "other"
+   }
+  },
+  "ja": {
+   "cats": [
+    "other"
+   ],
+   "sample": {
+    "0": "other",
+    "1": "other",
+    "2": "other",
+    "3": "other",
+    "11": "other",
+    "100": "other"
+   }
+  },
+  "ko": {
+   "cats": [
+    "other"
+   ],
+   "sample": {
+    "0": "other",
+    "1": "other",
+    "2": "other",
+    "3": "other",
+    "11": "other",
+    "100": "other"
+   }
+  },
+  "de": {
+   "cats": [
+    "one",
+    "other"
+   ],
+   "sample": {
+    "0": "other",
+    "1": "one",
+    "2": "other",
+    "3": "other",
+    "11": "other",
+    "100": "other"
+   }
+  }
+ },
+ "cldr_price": {
+  "zh-CN": "¥1,299.00",
+  "zh-TW": "$5,990.00",
+  "en": "$179.99",
+  "th": "฿6,490.00",
+  "vi": "4.590.000 ₫",
+  "id": "Rp 2.899.000",
+  "ar": "‏679.00 ر.س.‏",
+  "ja": "￥26,800",
+  "ko": "₩239,000",
+  "de": "169,99 €"
+ },
+ "cldr_date": {
+  "zh-CN": "2026年12月31日 23:59",
+  "zh-TW": "2026年12月31日 晚上11:59",
+  "en": "Dec 31, 2026, 11:59 PM",
+  "th": "31 ธ.ค. 2569 23:59",
+  "vi": "23:59 31 thg 12, 2026",
+  "id": "31 Des 2026, 23.59",
+  "ar": "31‏/12‏/2026، 11:59 م",
+  "ja": "2026/12/31 23:59",
+  "ko": "2026. 12. 31. 오후 11:59",
+  "de": "31.12.2026, 23:59"
+ },
+ "checks": {
+  "arabic_has_6": true,
+  "en_de_two": true,
+  "cjk_th_vi_id_one": true,
+  "thai_buddhist_year": true
+ },
+ "pseudo_api": [
+  "pseudoLocalizeString"
+ ],
+ "pseudo": [
+  {
+   "id": "btn_short",
+   "en": "Confirm",
+   "pseudo": "Ƈǿǿƞƒīřḿ",
+   "ratio": 1.14
+  },
+  {
+   "id": "btn_mid",
+   "en": "Save changes",
+   "pseudo": "Şȧȧṽḗḗ ƈħȧȧƞɠḗḗş",
+   "ratio": 1.33
+  },
+  {
+   "id": "dlg_title",
+   "en": "Save draft before leaving?",
+   "pseudo": "Şȧȧṽḗḗ ḓřȧȧƒŧ ƀḗḗƒǿǿřḗḗ ŀḗḗȧȧṽīƞɠ?",
+   "ratio": 1.31
+  },
+  {
+   "id": "dlg_body",
+   "en": "You have 3 unsaved changes. They will be lost if you leave now.",
+   "pseudo": "Ẏǿǿŭŭ ħȧȧṽḗḗ 3 ŭŭƞşȧȧṽḗḗḓ ƈħȧȧƞɠḗḗş. Ŧħḗḗẏ ẇīŀŀ ƀḗḗ ŀǿǿşŧ īƒ ẏǿǿŭŭ ŀḗḗȧȧṽḗḗ ƞǿǿẇ.",
+   "ratio": 1.29
+  },
+  {
+   "id": "reward",
+   "en": "Day 7 check-in: 120 coins + rare avatar frame",
+   "pseudo": "Ḓȧȧẏ 7 ƈħḗḗƈķ-īƞ: 120 ƈǿǿīƞş + řȧȧřḗḗ ȧȧṽȧȧŧȧȧř ƒřȧȧḿḗḗ",
+   "ratio": 1.22
+  },
+  {
+   "id": "error",
+   "en": "Connection timed out. Check your network and try again. (E-1043)",
+   "pseudo": "Ƈǿǿƞƞḗḗƈŧīǿǿƞ ŧīḿḗḗḓ ǿǿŭŭŧ. Ƈħḗḗƈķ ẏǿǿŭŭř ƞḗḗŧẇǿǿřķ ȧȧƞḓ ŧřẏ ȧȧɠȧȧīƞ. (ḖḖ-1043)",
+   "ratio": 1.23
+  },
+  {
+   "id": "hmi_nav",
+   "en": "In 300 m, turn right onto the service road",
+   "pseudo": "Īƞ 300 ḿ, ŧŭŭřƞ řīɠħŧ ǿǿƞŧǿǿ ŧħḗḗ şḗḗřṽīƈḗḗ řǿǿȧȧḓ",
+   "ratio": 1.19
+  }
+ ],
+ "pseudo_bidi": "‮Sɐʌǝ ɔɥɐuƃǝs‬"
+}
